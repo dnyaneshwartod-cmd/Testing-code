@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patil Chahawala</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+  <h1 class="text-3xl font-bold mb-6 text-green-700">☕ Patil Chahawala</h1>
+
+  <!-- Categories -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+    <!-- Tea -->
+    <div class="bg-white shadow-lg rounded-2xl p-4">
+      <h2 class="text-xl font-semibold mb-2">Tea</h2>
+      <ul>
+        <li class="flex justify-between mb-2">Masala Tea - ₹12 <button onclick="addToCart('Masala Tea', 12)" class="bg-green-600 text-white px-2 py-1 rounded">Add</button></li>
+        <li class="flex justify-between mb-2">Ginger Tea - ₹12 <button onclick="addToCart('Ginger Tea', 12)" class="bg-green-600 text-white px-2 py-1 rounded">Add</button></li>
+        <li class="flex justify-between mb-2">Lemon Tea - ₹12 <button onclick="addToCart('Lemon Tea', 12)" class="bg-green-600 text-white px-2 py-1 rounded">Add</button></li>
+      </ul>
+    </div>
+
+    <!-- Coffee -->
+    <div class="bg-white shadow-lg rounded-2xl p-4">
+      <h2 class="text-xl font-semibold mb-2">Coffee</h2>
+      <ul>
+        <li class="flex justify-between mb-2">Cold Coffee - ₹20 <button onclick="addToCart('Cold Coffee', 20)" class="bg-yellow-700 text-white px-2 py-1 rounded">Add</button></li>
+        <li class="flex justify-between mb-2">Cappuccino - ₹20 <button onclick="addToCart('Cappuccino', 20)" class="bg-yellow-700 text-white px-2 py-1 rounded">Add</button></li>
+        <li class="flex justify-between mb-2">Latte - ₹20 <button onclick="addToCart('Latte', 20)" class="bg-yellow-700 text-white px-2 py-1 rounded">Add</button></li>
+      </ul>
+    </div>
+
+    <!-- Black Coffee -->
+    <div class="bg-white shadow-lg rounded-2xl p-4">
+      <h2 class="text-xl font-semibold mb-2">Black Coffee</h2>
+      <ul>
+        <li class="flex justify-between mb-2">Espresso - ₹20 <button onclick="addToCart('Espresso', 20)" class="bg-gray-800 text-white px-2 py-1 rounded">Add</button></li>
+        <li class="flex justify-between mb-2">Americano - ₹20 <button onclick="addToCart('Americano', 20)" class="bg-gray-800 text-white px-2 py-1 rounded">Add</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Cart Section -->
+  <div class="bg-white shadow-lg rounded-2xl p-6 mt-8 w-full max-w-2xl">
+    <h2 class="text-2xl font-bold mb-4">🛒 Your Order</h2>
+    <ul id="cartList" class="mb-4 text-lg"></ul>
+
+    <!-- Customer Details -->
+    <div class="mb-4">
+      <input id="customerName" type="text" placeholder="Your Name" class="w-full p-2 border rounded mb-2">
+      <input id="customerMobile" type="tel" placeholder="Mobile Number" class="w-full p-2 border rounded">
+    </div>
+
+    <h3 class="text-lg font-semibold mb-2">Total: ₹<span id="totalPrice">0</span></h3>
+
+    <button onclick="placeOrder()" class="bg-green-700 text-white px-6 py-2 rounded-lg w-full">Place Order</button>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(item, price) {
+      cart.push({ name: item, price: price });
+      displayCart();
+    }
+
+    function displayCart() {
+      let cartList = document.getElementById('cartList');
+      let total = 0;
+      cartList.innerHTML = '';
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartList.innerHTML += `<li class='flex justify-between'>${item.name} - ₹${item.price} <button onclick='removeItem(${index})' class='text-red-600'>x</button></li>`;
+      });
+      document.getElementById('totalPrice').innerText = total;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      displayCart();
+    }
+
+    function placeOrder() {
+      let name = document.getElementById('customerName').value;
+      let mobile = document.getElementById('customerMobile').value;
+
+      if (!name || !mobile) {
+        alert('Please enter your name and mobile number!');
+        return;
+      }
+
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      let orderItems = cart.map(item => `${item.name} (₹${item.price})`).join(', ');
+
+      let orderDetails = `Order from Patil Chahawala%0AName: ${name}%0AMobile: ${mobile}%0AItems: ${orderItems}%0ATotal: ₹${total}`;
+
+      // Your WhatsApp number
+      let ownerNumber = "919960879324"; // country code 91 + your number
+      let whatsappURL = `https://wa.me/${ownerNumber}?text=${orderDetails}`;
+
+      window.open(whatsappURL, '_blank');
+
+      // Reset cart and inputs
+      cart = [];
+      displayCart();
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerMobile').value = '';
+    }
+  </script>
+</body>
+</html>
